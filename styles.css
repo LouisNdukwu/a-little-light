@@ -1,6 +1,6 @@
 /* =========================================================
-   REASONS TO KEEP GOING
-   Visual refresh: calm colors, clear headings, soft textures,
+   A LITTLE LIGHT
+   Brand refresh: calm colors, clear headings, soft textures,
    accessible controls, responsive cards and navigation.
    This stylesheet is designed to work with the existing HTML.
    ========================================================= */
@@ -921,3 +921,39 @@ footer p,
         animation-iteration-count: 1 !important;
     }
 }
+
+/* A LITTLE LIGHT BRAND SYSTEM: gentle, distinct, welcoming */
+:root {
+  --ink: #253b35; --ink-soft: #60736b; --navy: #25463b; --teal: #548c75;
+  --teal-dark: #32664f; --lavender: #f0e9f8; --mint: #e6f2e8;
+  --cream: #fbf8ef; --line: #dce7dc; --shadow: 0 14px 38px rgba(37,70,59,.10);
+  --shadow-hover: 0 18px 44px rgba(37,70,59,.16); --radius: 22px;
+}
+body { background: radial-gradient(ellipse at 12% 0%, #e7f1df 0, transparent 34rem), radial-gradient(ellipse at 90% 22%, #f1e9f7 0, transparent 32rem), var(--cream); }
+header { background: rgba(251,248,239,.94); border-bottom: 1px solid rgba(220,231,220,.9); }
+.logo { color: var(--navy) !important; font-weight: 800; letter-spacing: -.04em; }
+.logo::before { content: "✦"; color: #c28b43; margin-right: .5rem; }
+.hero, .page-hero, .hope-introduction, .speak-introduction, .support-introduction, .help-hero, .letters-hero { border-radius: 0 0 34px 34px; background: linear-gradient(125deg, #e6f1e3 0%, #f5eef8 55%, #fbf8ef 100%); }
+.hero h1, .letters-hero h1 { max-width: 800px; }
+.button { border-radius: 999px; box-shadow: 0 5px 14px rgba(50,102,79,.12); font-weight: 700; }
+.button:hover, .option-card:hover, .feature-card:hover, .letter-card:hover { transform: translateY(-3px); }
+.option-card, .reason-card, .feature-card, .support-card, .help-card, .letter-card, .book-card { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); background: rgba(255,255,255,.88); transition: transform .2s ease, box-shadow .2s ease; }
+.option-card h3::before { color: #c28b43; }
+input, textarea, select { border: 1px solid #cbd9ce; border-radius: 13px; background: #fffefa; padding: 13px 15px; font: inherit; color: var(--ink); }
+input:focus, textarea:focus, select:focus, a:focus-visible, button:focus-visible { outline: 3px solid #c49bda; outline-offset: 3px; }
+footer { background: #25463b; color: #f9f7ed; padding: 32px 20px; }
+footer p { color: #e0eae1; }
+.eyebrow { text-transform: uppercase; letter-spacing: .13em; font-size: .78rem; font-weight: 800; color: #8a6b36; }
+.light-modal[hidden] { display:none; }
+.light-modal { position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:20px; }
+.light-modal-backdrop { position:absolute; inset:0; background:rgba(25,45,37,.58); backdrop-filter:blur(5px); }
+.light-modal-card { position:relative; width:min(100%,620px); max-height:90vh; overflow:auto; background:#fffdf7; border:1px solid #e1e8dc; border-radius:28px; padding:clamp(24px,5vw,42px); box-shadow:0 25px 80px rgba(0,0,0,.24); }
+.light-modal-card h2 { margin:.45rem 0 1rem; font-size:clamp(1.6rem,4vw,2.3rem); }
+.light-modal-card h3 { margin:.5rem 0; }
+.light-modal-card #welcome-letter-message { white-space:pre-wrap; font-size:1.08rem; }
+.light-modal-close { position:absolute; right:18px; top:15px; width:42px; height:42px; border:0; border-radius:50%; background:#edf3e9; color:#25463b; font-size:1.8rem; cursor:pointer; }
+.welcome-letter-signature { margin-top:1.3rem; font-style:italic; }
+.modal-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:1.5rem; }
+.consent-row { display:flex; align-items:flex-start; gap:10px; margin:1rem 0; }
+.consent-row input { margin-top:6px; flex:0 0 auto; }
+@media(max-width:600px) { .modal-actions .button { width:100%; text-align:center; } .light-modal-card { border-radius:22px; } }

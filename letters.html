@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Letters of Hope | Reasons to Keep Going</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Letters of Hope | A Little Light</title>
+    <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="letters-rate-limit.css">
 </head>
 <body>
     <header>
         <nav>
-            <a href="index.html" class="logo">Reasons to Keep Going</a>
+            <a href="index.html" class="logo">A Little Light</a>
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html" class="active">About</a></li>
@@ -26,13 +26,13 @@
     <main>
         <section class="letters-hero">
             <h1>Letters of Hope</h1>
-            <p>Sometimes a few kind words from someone you have never met can remind you that you are not alone.</p>
+            <p>A few words from a stranger can offer a small reminder: you matter, and you do not have to carry everything alone.</p>
             <a href="#letter-library" class="button">Read a Letter</a>
             <a href="#write-letter" class="button secondary">Write a Letter</a>
         </section>
 
         <section class="letter-library" id="letter-library">
-            <h2>A little encouragement for today</h2>
+            <h2>Words to hold onto</h2>
             <p>Community letters appear here only after moderation. The sample letters are clearly labelled and are not submissions from real users.</p>
             <p id="library-status" role="status" aria-live="polite">Loading approved community letters...</p>
             <label for="letter-filter">Choose a theme</label>
@@ -67,7 +67,7 @@
                 <h3 id="sample-letters-heading">A Few Sample Letters</h3>
 
                 <p class="sample-letter-note">
-                    These examples were written by the Reasons to Keep Going
+                    These examples were written by the A Little Light
                     team. They are not real visitor submissions.
                 </p>
 
@@ -145,8 +145,8 @@
 
 
         <section class="write-letter" id="write-letter">
-            <h2>Write a letter for someone</h2>
-            <p>Your letter is submitted privately for review. It will not appear publicly unless a moderator approves it.</p>
+            <h2>Leave a little light for someone</h2>
+            <p>Write something kind for a person you may never meet. Your letter is private while reviewed and only appears publicly if a moderator approves it.</p>
             <form id="letter-form">
                 <label for="letter-title">Letter title</label>
                 <input type="text" id="letter-title" maxlength="80" placeholder="A reminder for a difficult day" required>
@@ -159,7 +159,8 @@
                 </select>
                 <label for="letter-message">Your letter</label>
                 <textarea id="letter-message" rows="8" maxlength="1500" placeholder="Write an encouraging message..." required></textarea>
-                <p class="letter-privacy">Do not include names, addresses, contact details, private information, graphic descriptions of self-harm or suicide, or requests for direct contact.</p>
+                <p class="letter-privacy">Please do not include names, addresses, contact details, private information, graphic descriptions of self-harm or suicide, or requests for direct contact.</p>
+                <label class="consent-row"><input type="checkbox" id="letter-consent" required> I understand my letter may be published publicly if approved, and I have kept identifying or private information out of it.</label>
 
                 <!-- Cloudflare Turnstile provides an anti-bot challenge before submission. -->
                 <div class="turnstile-container">
@@ -196,15 +197,15 @@
         </section>
 
         <section class="letters-safety">
-            <h2>Kindness needs care, too</h2>
+            <h2>A safe space for kindness</h2>
             <p>Every submitted letter stays private while it is reviewed. Only approved letters can appear in the public library. Do not use this form to request help in an emergency or share personal contact information.</p>
             <a href="support.html" class="button">Find Support</a>
         </section>
     </main>
 
     <footer>
-        <p>© 2026 Reasons to Keep Going</p>
-        <p>This website is an educational project and does not replace professional mental-health care.</p>
+        <p>© 2026 A Little Light</p>
+        <p>A Little Light is an educational project and does not replace professional mental-health care.</p>
     </footer>
 
     <script src="supabase-config.js"></script>

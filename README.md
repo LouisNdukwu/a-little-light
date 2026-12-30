@@ -1,10 +1,10 @@
-# Reasons-To-Keep-Going
+# A Little Light
 
-# Reasons To Keep Going
+# A Little Light
 
 **Find Hope. Speak Up. Get Support. Help Someone.**
 
-Reasons To Keep Going is a mental health awareness and suicide prevention educational project designed to encourage hope, connection, and access to support resources.
+A Little Light is a mental health awareness and suicide prevention educational project designed to encourage hope, connection, and access to support resources.
 
 The platform provides visitors with opportunities to reflect, discover encouraging content, explore reading resources, and learn how to support someone experiencing difficult moments.
 
@@ -126,7 +126,7 @@ Important files include:
 
 ## Disclaimer
 
-Reasons To Keep Going is an educational awareness project. It does not replace professional mental health care, therapy, or emergency services.
+A Little Light is an educational awareness project. It does not replace professional mental health care, therapy, or emergency services.
 
 Visitors experiencing an emergency should contact emergency services. In the United States, the 988 Suicide & Crisis Lifeline is available by calling or texting 988.
 

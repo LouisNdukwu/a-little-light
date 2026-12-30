@@ -9,10 +9,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!---This appears in the brower tab--->
-    <title>Reasons to Keep Going</title>
+    <title>A Little Light</title>
 
     <!---Connects out HTML file to our CSS file-->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css">
 
 </head>
 
@@ -24,7 +24,7 @@
         <nav>
             <!---Website logo/name-->
             <a href="index.html" class="logo">
-                Reasons to Keep Going
+                A Little Light
             </a>
             <!----Navigation links-->
             <ul>
@@ -211,7 +211,7 @@
     <footer>
 
         <p>
-            © 2026 Reasons to Keep Going
+            © 2026 A Little Light
         </p>
 
         <p>
@@ -220,6 +220,49 @@
         </p>
 
     </footer>
+
+
+    <!-- A gentle welcome letter: sourced only from public, moderator-approved entries. -->
+    <section class="light-modal" id="welcome-letter-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-letter-heading" hidden>
+      <div class="light-modal-backdrop" data-close-welcome></div>
+      <article class="light-modal-card">
+        <button class="light-modal-close" type="button" aria-label="Close letter" data-close-welcome>×</button>
+        <p class="eyebrow">A little light for your day</p>
+        <h2 id="welcome-letter-heading">A note from someone rooting for you</h2>
+        <p class="welcome-letter-theme" id="welcome-letter-theme"></p>
+        <h3 id="welcome-letter-title"></h3>
+        <p id="welcome-letter-message"></p>
+        <p class="welcome-letter-signature">Shared with care by the A Little Light community</p>
+        <div class="modal-actions"><a class="button" href="letters.html#letter-library">Read more letters</a><button class="button secondary" type="button" data-close-welcome>Maybe later</button></div>
+      </article>
+    </section>
+    <script src="supabase-config.js"></script>
+    <script>
+    (() => {
+      const key = 'alittlelight-welcome-letter-shown';
+      if (sessionStorage.getItem(key)) return;
+      const show = (letter) => {
+        if (!letter || !letter.title || !letter.message) return;
+        document.getElementById('welcome-letter-theme').textContent = letter.theme || 'A little encouragement';
+        document.getElementById('welcome-letter-title').textContent = letter.title;
+        document.getElementById('welcome-letter-message').textContent = letter.message;
+        const modal = document.getElementById('welcome-letter-modal');
+        modal.hidden = false; sessionStorage.setItem(key, '1');
+        modal.querySelector('.light-modal-close').focus();
+      };
+      window.addEventListener('DOMContentLoaded', async () => {
+        try {
+          const url = `${SUPABASE_URL}/rest/v1/hope_letters?select=title,message,theme&status=eq.approved&limit=100`;
+          const response = await fetch(url, {headers: {'apikey': SUPABASE_PUBLISHABLE_KEY, 'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`}});
+          if (!response.ok) return; const letters = await response.json();
+          if (!letters.length) return;
+          setTimeout(() => show(letters[Math.floor(Math.random() * letters.length)]), 2800);
+        } catch (e) { console.info('Welcome letter is unavailable right now.'); }
+      });
+      document.querySelectorAll('[data-close-welcome]').forEach(el => el.addEventListener('click', () => document.getElementById('welcome-letter-modal').hidden = true));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = document.getElementById('welcome-letter-modal'); if (!m.hidden) m.hidden = true; } });
+    })();
+    </script>
 
 </body>
 
