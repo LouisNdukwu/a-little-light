@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letters of Hope | A Little Light</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="letters-rate-limit.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">A Little Light</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="speak.html">Speak Up</a></li>
+                <li><a href="hope.html">Find Hope</a></li>
+                <li><a href="help-someone.html">Help Someone</a></li>
+                <li><a href="letters.html" class="active" aria-current="page">Letters of Hope</a></li>
+                <li><a href="support.html">Get Support</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="letters-hero">
+            <h1>Letters of Hope</h1>
+            <p>A few words from a stranger can offer a small reminder: you matter, and you do not have to carry everything alone.</p>
+            <a href="#letter-library" class="button">Read a Letter</a>
+            <a href="#write-letter" class="button secondary">Write a Letter</a>
+        </section>
+
+        <section class="letter-library" id="letter-library">
+            <h2>Words to hold onto</h2>
+            <p>Community letters appear here only after moderation. The sample letters are clearly labelled and are not submissions from real users.</p>
+            <p id="library-status" role="status" aria-live="polite">Loading approved community letters...</p>
+            <label for="letter-filter">Choose a theme</label>
+            <select id="letter-filter">
+                <option value="all">All letters</option>
+                <option value="hope">Hope</option>
+                <option value="loneliness">Feeling alone</option>
+                <option value="strength">Strength</option>
+            </select>
+            
+            <!-- =========================================
+                APPROVED COMMUNITY LETTERS
+                Real visitor submissions appear here only
+                after a moderator approves them.
+                ========================================= -->
+
+            <h3>Approved community letters</h3>
+
+            <!-- JavaScript inserts approved letters into this container. -->
+            <div class="letter-grid" id="letter-grid" aria-live="polite"></div>
+
+
+            <!-- =========================================
+                SAMPLE LETTERS
+                These examples are not real submissions.
+                They help visitors understand the feature.
+                ========================================= -->
+
+            <section class="sample-letter-section"
+                    aria-labelledby="sample-letters-heading">
+
+                <h3 id="sample-letters-heading">A Few Sample Letters</h3>
+
+                <p class="sample-letter-note">
+                    These examples were written by the A Little Light
+                    team. They are not real visitor submissions.
+                </p>
+
+                <!-- Sample letters are kept separate from approved submissions. -->
+                <div class="letter-grid" id="sample-letter-grid">
+
+                    <!-- Sample letter about hope. -->
+                    <article class="letter-card sample-letter-card"
+                            data-theme="hope">
+
+                        <p class="letter-theme">A little hope · Sample</p>
+
+                        <h3>Dear person having a hard day,</h3>
+
+                        <p>
+                            You do not need to have your whole life figured out
+                            today. Give yourself permission to take things one
+                            step at a time. A difficult chapter is not the whole
+                            story, and you deserve the chance to see what comes next.
+                        </p>
+
+                        <p class="letter-signature">
+                            From, someone rooting for you
+                        </p>
+
+                    </article>
+
+                    <!-- Sample letter about loneliness. -->
+                    <article class="letter-card sample-letter-card"
+                            data-theme="loneliness">
+
+                        <p class="letter-theme">You are not alone · Sample</p>
+
+                        <h3>To whoever needs to hear this,</h3>
+
+                        <p>
+                            Feeling alone can make it seem as though nobody
+                            understands. Your feelings still matter. You deserve
+                            people who listen, care, and make room for you.
+                            Reaching out to one safe person can be a beginning.
+                        </p>
+
+                        <p class="letter-signature">
+                            From, a fellow human
+                        </p>
+
+                    </article>
+
+                    <!-- Sample letter about strength. -->
+                    <article class="letter-card sample-letter-card"
+                            data-theme="strength">
+
+                        <p class="letter-theme">Quiet strength · Sample</p>
+
+                        <h3>Dear friend,</h3>
+
+                        <p>
+                            Strength is not always looking confident or having
+                            everything under control. Sometimes it is getting
+                            through today, admitting that things are hard, or
+                            allowing someone to help you. Those things count too.
+                        </p>
+
+                        <p class="letter-signature">
+                            From, someone who believes in you
+                        </p>
+
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- Announces how many approved and sample letters match the filter. -->
+            <p id="filter-feedback" role="status" aria-live="polite"></p>
+
+
+        <section class="write-letter" id="write-letter">
+            <h2>Leave a little light for someone</h2>
+            <p>Write something kind for a person you may never meet. Your letter is private while reviewed and only appears publicly if a moderator approves it.</p>
+            <form id="letter-form">
+                <label for="letter-title">Letter title</label>
+                <input type="text" id="letter-title" maxlength="80" placeholder="A reminder for a difficult day" required>
+                <label for="letter-theme">Choose a theme</label>
+                <select id="letter-theme" required>
+                    <option value="">Choose a theme...</option>
+                    <option value="hope">Hope</option>
+                    <option value="loneliness">Feeling alone</option>
+                    <option value="strength">Strength</option>
+                </select>
+                <label for="letter-message">Your letter</label>
+                <textarea id="letter-message" rows="8" maxlength="1500" placeholder="Write an encouraging message..." required></textarea>
+                <p class="letter-privacy">Please do not include names, addresses, contact details, private information, graphic descriptions of self-harm or suicide, or requests for direct contact.</p>
+                <label class="consent-row"><input type="checkbox" id="letter-consent" required> I understand my letter may be published publicly if approved, and I have kept identifying or private information out of it.</label>
+
+                <!-- Cloudflare Turnstile provides an anti-bot challenge before submission. -->
+                <div class="turnstile-container">
+                    <div class="cf-turnstile"
+                        data-sitekey="0x4AAAAAAGaD7D-3nq-b5MGA"
+                        data-callback="handleTurnstileSuccess"
+                        data-expired-callback="handleTurnstileExpired"
+                        data-error-callback="handleTurnstileError"></div>
+                    <p id="captcha-status" role="status" aria-live="polite">Complete the security check before submitting your letter.</p>
+                </div>
+
+                <button type="submit" class="button">Submit for Review</button>
+                <button type="reset" class="button secondary">Clear Draft</button>
+            </form>
+
+            <!-- This friendly panel appears only when the server returns HTTP 429. -->
+            <section id="rate-limit-notice" class="rate-limit-notice" role="status" aria-live="polite" hidden>
+                <h3>Your words matter. ❤️</h3>
+                <p>You've shared three letters recently. To help keep this space safe and welcoming for everyone, we've temporarily paused additional submissions.</p>
+                <p class="rate-limit-countdown-label">Time until you can submit again</p>
+                <p id="rate-limit-countdown" class="rate-limit-countdown">Calculating...</p>
+                <p id="rate-limit-detail">Your draft is still here. You can keep reading approved letters while you wait.</p>
+                <a class="button secondary" href="#letter-library">Read approved letters</a>
+            </section>
+
+            <div id="letter-preview" class="letter-preview" hidden>
+                <h3>Your letter preview</h3>
+                <p id="preview-theme" class="letter-theme"></p>
+                <h4 id="preview-title"></h4>
+                <p id="preview-message"></p>
+                <p class="letter-signature">From, an anonymous writer</p>
+                <p id="draft-feedback" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="letters-safety">
+            <h2>A safe space for kindness</h2>
+            <p>Every submitted letter stays private while it is reviewed. Only approved letters can appear in the public library. Do not use this form to request help in an emergency or share personal contact information.</p>
+            <a href="support.html" class="button">Find Support</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 A Little Light</p>
+        <p>A Little Light is an educational project and does not replace professional mental-health care.</p>
+    </footer>
+
+    <script src="supabase-config.js"></script>
+    <script src="letters.js"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</body>
+</html>

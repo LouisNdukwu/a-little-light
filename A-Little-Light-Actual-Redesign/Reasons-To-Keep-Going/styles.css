@@ -1,0 +1,959 @@
+/* =========================================================
+   A LITTLE LIGHT
+   Brand refresh: calm colors, clear headings, soft textures,
+   accessible controls, responsive cards and navigation.
+   This stylesheet is designed to work with the existing HTML.
+   ========================================================= */
+
+/* 1. DESIGN TOKENS + RESET */
+:root {
+    --ink: #203044;
+    --ink-soft: #506174;
+    --navy: #18334d;
+    --teal: #287d78;
+    --teal-dark: #1e625f;
+    --lavender: #eeeaf7;
+    --mint: #e8f4f1;
+    --cream: #f8f7f3;
+    --white: #ffffff;
+    --line: #dce4e8;
+    --shadow: 0 12px 30px rgba(24, 51, 77, 0.08);
+    --shadow-hover: 0 16px 36px rgba(24, 51, 77, 0.14);
+    --radius: 18px;
+    --radius-small: 12px;
+    --content-width: 1120px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 8% 10%, rgba(218, 232, 241, 0.42), transparent 28rem),
+        radial-gradient(circle at 95% 45%, rgba(232, 234, 246, 0.38), transparent 25rem),
+        var(--cream);
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+p {
+    color: var(--ink-soft);
+}
+
+h1, h2, h3, h4 {
+    color: var(--navy);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+h2 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+a {
+    color: var(--teal-dark);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--navy);
+}
+
+:focus-visible {
+    outline: 3px solid #e1a94c;
+    outline-offset: 4px;
+}
+
+/* 2. SITE HEADER + NAVIGATION */
+header,
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(220, 228, 232, 0.9);
+    padding: 15px 5%;
+}
+
+nav,
+.navbar {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    flex-shrink: 0;
+    color: var(--navy);
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -0.03em;
+}
+
+nav ul,
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    list-style: none;
+}
+
+nav ul a,
+.nav-links a {
+    display: inline-block;
+    padding: 9px 12px;
+    border-radius: 999px;
+    color: var(--ink-soft);
+    font-size: 0.93rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+nav ul a:hover,
+.nav-links a:hover {
+    color: var(--navy);
+    background: var(--mint);
+}
+
+nav ul a.active,
+.nav-links a.active,
+nav ul a[aria-current="page"],
+.nav-links a[aria-current="page"] {
+    color: var(--white);
+    background: var(--teal);
+}
+
+/* 3. SHARED BUTTONS + FORMS */
+.button,
+button {
+    font: inherit;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 6px 5px 6px 0;
+    padding: 13px 22px;
+    border: 1px solid var(--teal);
+    border-radius: 999px;
+    background: var(--teal);
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 5px 14px rgba(40, 125, 120, 0.16);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    background: var(--teal-dark);
+    color: var(--white);
+    box-shadow: 0 8px 18px rgba(40, 125, 120, 0.22);
+}
+
+.button.secondary {
+    background: var(--white);
+    color: var(--teal-dark);
+    border-color: var(--line);
+    box-shadow: none;
+}
+
+.button.secondary:hover {
+    background: var(--mint);
+    border-color: var(--teal);
+}
+
+button,
+input,
+select,
+textarea {
+    border-radius: var(--radius-small);
+}
+
+button {
+    cursor: pointer;
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid #bdcbd4;
+    padding: 12px 14px;
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid rgba(40, 125, 120, 0.18);
+    border-color: var(--teal);
+}
+
+/* 4. HOME PAGE */
+.hero {
+    min-height: 68vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 75px 6%;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.55), transparent 20rem),
+        linear-gradient(135deg, #e5f2f0 0%, #e9edf7 52%, #f4edf8 100%);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero h1 {
+    margin-bottom: 22px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 0 auto 28px;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.introduction {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 75px 22px;
+    text-align: center;
+}
+
+.introduction h2 {
+    margin-bottom: 18px;
+}
+
+.introduction p {
+    margin-bottom: 15px;
+}
+
+.options {
+    padding: 65px 6%;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(232, 244, 241, 0.45), rgba(248, 247, 243, 0));
+}
+
+.options h2 {
+    margin-bottom: 32px;
+}
+
+.option-card {
+    display: inline-block;
+    width: 29%;
+    min-width: 250px;
+    vertical-align: top;
+    margin: 12px;
+    padding: 30px;
+    text-align: left;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.option-card:hover,
+.feature-card:hover,
+.reason-card:hover,
+.support-card:hover,
+.help-card:hover,
+.letter-card:hover,
+.book-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.option-card h3 {
+    margin-bottom: 12px;
+}
+
+.option-card p {
+    margin-bottom: 18px;
+}
+
+/* 5. SHARED PAGE INTRODUCTIONS */
+.page-hero,
+.hope-introduction,
+.speak-introduction,
+.support-introduction,
+.help-hero,
+.letters-hero {
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 75px 6% 65px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,0.62), transparent 22rem),
+        radial-gradient(circle at 90% 80%, rgba(255,255,255,0.35), transparent 18rem),
+        linear-gradient(135deg, #e4f1ef 0%, #e8edf7 55%, #f0eaf6 100%);
+}
+
+.page-hero h1,
+.hope-introduction h1,
+.speak-introduction h1,
+.support-introduction h1,
+.help-hero h1,
+.letters-hero h1 {
+    max-width: 900px;
+    margin: 12px auto 20px;
+}
+
+.page-hero > p:last-child,
+.hope-introduction p,
+.speak-introduction p,
+.support-introduction p,
+.help-hero p,
+.letters-hero p {
+    max-width: 760px;
+    margin: 0 auto 18px;
+    font-size: 1.12rem;
+    line-height: 1.8;
+}
+
+.eyebrow {
+    color: var(--teal-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 800;
+    font-size: 0.82rem;
+}
+
+/* 6. CONTENT SECTIONS + CARDS */
+.content-section,
+.reflection-section,
+.support-options,
+.help-section,
+.letter-library,
+.write-letter,
+.reading-resources {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 55px 24px;
+}
+
+.content-section h2,
+.reflection-section h2,
+.support-options > h2,
+.help-section > h2,
+.letter-library h2,
+.write-letter h2,
+.reading-resources h2 {
+    margin-bottom: 18px;
+}
+
+.content-section p {
+    margin-bottom: 16px;
+}
+
+.feature-grid,
+.support-grid,
+.help-grid,
+.letter-grid,
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.feature-card,
+.support-card,
+.help-card,
+.letter-card,
+.letter-preview,
+.book-card,
+.reflection-box,
+.support-checkin {
+    padding: 27px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card h3,
+.support-card h3,
+.help-card h3 {
+    margin-bottom: 12px;
+}
+
+.feature-card p,
+.support-card p,
+.help-card p {
+    margin-bottom: 12px;
+    line-height: 1.75;
+}
+
+.feature-card a,
+.support-card a {
+    display: inline-block;
+    margin-top: 8px;
+    font-weight: 700;
+}
+
+/* 7. FIND HOPE */
+.reasons {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 55px 24px;
+    text-align: center;
+}
+
+.reasons h2 {
+    margin-bottom: 30px;
+}
+
+.reason-card {
+    display: inline-block;
+    width: 30%;
+    min-width: 255px;
+    margin: 12px;
+    padding: 28px;
+    vertical-align: top;
+    text-align: left;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reason-card h3 {
+    margin-bottom: 14px;
+}
+
+.reason-card p {
+    line-height: 1.75;
+}
+
+.hope-action,
+.hope-support,
+.speak-next,
+.support-reminder,
+.letters-safety,
+.warning-section,
+.crisis-section {
+    padding: 65px 24px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 85% 10%, rgba(255,255,255,0.55), transparent 18rem),
+        linear-gradient(135deg, #e8f4f1, #eeeaf7);
+}
+
+.hope-action h2,
+.hope-support h2,
+.speak-next h2,
+.support-reminder h2,
+.warning-section h2,
+.crisis-section h2 {
+    margin-bottom: 16px;
+}
+
+.hope-action p,
+.hope-support p,
+.speak-next p,
+.support-reminder p,
+.warning-section > p,
+.crisis-section p {
+    max-width: 760px;
+    margin: 0 auto 22px;
+}
+
+/* 8. SPEAK UP / REFLECTION */
+.reflection-section > p {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.prompt-list,
+.book-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0 35px;
+}
+
+.prompt-button,
+.book-suggestions button {
+    padding: 12px 17px;
+    border: 1px solid #cbd9dc;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.prompt-button:hover,
+.prompt-button:focus-visible,
+.book-suggestions button:hover {
+    background: var(--mint);
+    border-color: var(--teal);
+}
+
+.reflection-box label,
+#book-search-form label,
+.support-checkin label,
+.write-letter label,
+.letter-library label {
+    display: block;
+    margin: 12px 0 8px;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+#privacy-note,
+.letter-privacy {
+    margin-bottom: 15px;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+}
+
+#reflection,
+#letter-message {
+    display: block;
+    width: 100%;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.reflection-actions {
+    margin-top: 15px;
+}
+
+#reflection-status,
+#book-search-status {
+    margin-top: 15px;
+    font-size: 0.95rem;
+}
+
+/* 9. GET SUPPORT */
+.support-options > h2 {
+    text-align: center;
+}
+
+.support-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.support-card {
+    line-height: 1.75;
+}
+
+.support-checkin {
+    max-width: 750px;
+    margin: 35px auto;
+}
+
+#support-choice {
+    display: block;
+    width: 100%;
+    margin: 10px 0 18px;
+}
+
+#support-checkin-button {
+    cursor: pointer;
+}
+
+#support-feedback {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: var(--radius-small);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    background: var(--mint);
+}
+
+#support-feedback:empty {
+    display: none;
+}
+
+/* 10. HELP SOMEONE */
+.help-section > h2,
+.warning-section h2 {
+    text-align: center;
+}
+
+.help-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.help-source {
+    margin-top: 25px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.warning-section {
+    background: linear-gradient(135deg, #f8eee8, #f2eaf5);
+}
+
+.warning-section .button {
+    display: table;
+    margin: 25px auto 0;
+}
+
+.help-closing {
+    padding: 60px 24px;
+    text-align: center;
+}
+
+.help-closing h2 {
+    margin-bottom: 15px;
+}
+
+.help-closing p {
+    max-width: 760px;
+    margin: 0 auto 25px;
+}
+
+/* 11. LETTERS OF HOPE */
+.letter-library > p,
+.write-letter > p {
+    margin-bottom: 22px;
+    line-height: 1.75;
+}
+
+#letter-filter {
+    width: 100%;
+    max-width: 360px;
+    margin-bottom: 25px;
+}
+
+.letter-grid {
+    margin-top: 20px;
+}
+
+.letter-card,
+.letter-preview {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.letter-card h3,
+.letter-preview h3,
+.letter-preview h4 {
+    margin: 10px 0;
+}
+
+.sample-letter-card {
+    background: #f3f7fa;
+    border-style: dashed;
+}
+
+.sample-letter-note {
+    margin-top: -6px;
+    color: var(--ink-soft);
+}
+
+.letter-theme {
+    color: var(--teal-dark);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.letter-signature {
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.write-letter form {
+    display: grid;
+    gap: 10px;
+}
+
+.write-letter form button {
+    justify-self: start;
+}
+
+/* 12. READING RESOURCES */
+.reading-resources {
+    text-align: center;
+}
+
+.reading-resources > p {
+    max-width: 760px;
+    margin: 0 auto 25px;
+}
+
+#book-search-form {
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+#book-search {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+}
+
+#book-search-button {
+    cursor: pointer;
+}
+
+#book-search-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.book-grid {
+    text-align: left;
+}
+
+.book-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    overflow-wrap: anywhere;
+}
+
+.book-card img {
+    width: 105px;
+    height: 150px;
+    flex-shrink: 0;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #f0f2f4;
+}
+
+.book-information h3 {
+    margin-bottom: 10px;
+}
+
+.book-information p {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.book-information a {
+    display: inline-block;
+    margin-top: 8px;
+    font-weight: 700;
+}
+
+.book-disclaimer {
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+/* 13. FOOTER */
+footer,
+.site-footer {
+    padding: 30px 20px;
+    text-align: center;
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+footer p,
+.site-footer p {
+    margin: 5px;
+    color: #e5edf3;
+    font-size: 0.9rem;
+}
+
+/* 14. RESPONSIVE LAYOUT */
+@media (max-width: 950px) {
+    nav,
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav ul,
+    .nav-links {
+        justify-content: center;
+    }
+
+    .support-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .option-card,
+    .reason-card {
+        width: 43%;
+    }
+}
+
+@media (max-width: 700px) {
+    header,
+    .site-header {
+        position: relative;
+        padding: 15px 4%;
+    }
+
+    nav ul,
+    .nav-links {
+        gap: 4px;
+    }
+
+    nav ul a,
+    .nav-links a {
+        padding: 8px 10px;
+        font-size: 0.88rem;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 65px 22px;
+    }
+
+    .page-hero,
+    .hope-introduction,
+    .speak-introduction,
+    .support-introduction,
+    .help-hero,
+    .letters-hero {
+        padding: 55px 22px 45px;
+    }
+
+    .content-section,
+    .reflection-section,
+    .support-options,
+    .help-section,
+    .letter-library,
+    .write-letter,
+    .reading-resources {
+        padding: 40px 18px;
+    }
+
+    .feature-grid,
+    .support-grid,
+    .help-grid,
+    .letter-grid,
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .option-card,
+    .reason-card {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 12px 0;
+    }
+
+    .reflection-box,
+    .support-checkin,
+    .feature-card,
+    .support-card,
+    .help-card,
+    .letter-card,
+    .letter-preview,
+    .book-card {
+        padding: 21px;
+    }
+
+    .book-card {
+        gap: 13px;
+    }
+
+    .book-card img {
+        width: 80px;
+        height: 120px;
+    }
+
+    .write-letter form button {
+        justify-self: stretch;
+    }
+
+    .button {
+        max-width: 100%;
+    }
+}
+
+/* 15. REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* A LITTLE LIGHT BRAND SYSTEM: gentle, distinct, welcoming */
+:root {
+  --ink: #253b35; --ink-soft: #60736b; --navy: #25463b; --teal: #548c75;
+  --teal-dark: #32664f; --lavender: #f0e9f8; --mint: #e6f2e8;
+  --cream: #fbf8ef; --line: #dce7dc; --shadow: 0 14px 38px rgba(37,70,59,.10);
+  --shadow-hover: 0 18px 44px rgba(37,70,59,.16); --radius: 22px;
+}
+body { background: radial-gradient(ellipse at 12% 0%, #e7f1df 0, transparent 34rem), radial-gradient(ellipse at 90% 22%, #f1e9f7 0, transparent 32rem), var(--cream); }
+header { background: rgba(251,248,239,.94); border-bottom: 1px solid rgba(220,231,220,.9); }
+.logo { color: var(--navy) !important; font-weight: 800; letter-spacing: -.04em; }
+.logo::before { content: "✦"; color: #c28b43; margin-right: .5rem; }
+.hero, .page-hero, .hope-introduction, .speak-introduction, .support-introduction, .help-hero, .letters-hero { border-radius: 0 0 34px 34px; background: linear-gradient(125deg, #e6f1e3 0%, #f5eef8 55%, #fbf8ef 100%); }
+.hero h1, .letters-hero h1 { max-width: 800px; }
+.button { border-radius: 999px; box-shadow: 0 5px 14px rgba(50,102,79,.12); font-weight: 700; }
+.button:hover, .option-card:hover, .feature-card:hover, .letter-card:hover { transform: translateY(-3px); }
+.option-card, .reason-card, .feature-card, .support-card, .help-card, .letter-card, .book-card { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); background: rgba(255,255,255,.88); transition: transform .2s ease, box-shadow .2s ease; }
+.option-card h3::before { color: #c28b43; }
+input, textarea, select { border: 1px solid #cbd9ce; border-radius: 13px; background: #fffefa; padding: 13px 15px; font: inherit; color: var(--ink); }
+input:focus, textarea:focus, select:focus, a:focus-visible, button:focus-visible { outline: 3px solid #c49bda; outline-offset: 3px; }
+footer { background: #25463b; color: #f9f7ed; padding: 32px 20px; }
+footer p { color: #e0eae1; }
+.eyebrow { text-transform: uppercase; letter-spacing: .13em; font-size: .78rem; font-weight: 800; color: #8a6b36; }
+.light-modal[hidden] { display:none; }
+.light-modal { position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:20px; }
+.light-modal-backdrop { position:absolute; inset:0; background:rgba(25,45,37,.58); backdrop-filter:blur(5px); }
+.light-modal-card { position:relative; width:min(100%,620px); max-height:90vh; overflow:auto; background:#fffdf7; border:1px solid #e1e8dc; border-radius:28px; padding:clamp(24px,5vw,42px); box-shadow:0 25px 80px rgba(0,0,0,.24); }
+.light-modal-card h2 { margin:.45rem 0 1rem; font-size:clamp(1.6rem,4vw,2.3rem); }
+.light-modal-card h3 { margin:.5rem 0; }
+.light-modal-card #welcome-letter-message { white-space:pre-wrap; font-size:1.08rem; }
+.light-modal-close { position:absolute; right:18px; top:15px; width:42px; height:42px; border:0; border-radius:50%; background:#edf3e9; color:#25463b; font-size:1.8rem; cursor:pointer; }
+.welcome-letter-signature { margin-top:1.3rem; font-style:italic; }
+.modal-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:1.5rem; }
+.consent-row { display:flex; align-items:flex-start; gap:10px; margin:1rem 0; }
+.consent-row input { margin-top:6px; flex:0 0 auto; }
+@media(max-width:600px) { .modal-actions .button { width:100%; text-align:center; } .light-modal-card { border-radius:22px; } }

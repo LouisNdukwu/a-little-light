@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!----Tells the browser what type of charcaters the website uses-->
+    <meta charset="UTF-8">
+
+    <!---Makes the website work properly on phones and tablets-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!---This appears in the brower tab--->
+    <title>A Little Light</title>
+
+    <!---Connects out HTML file to our CSS file-->
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+    <!--==========================
+        NAVIGATION BAR
+        ===========================-->
+    <header>
+        <nav>
+            <!---Website logo/name-->
+            <a href="index.html" class="logo">
+                A Little Light
+            </a>
+            <!----Navigation links-->
+            <ul>
+                <li>
+                    <a href="index.html" class="active" aria-current="page">Home</a>
+                </li>
+
+                <li>
+                    <a href="about.html">About</a>
+                </li>
+
+                <li>
+                    <a href="speak.html">Speak Up</a>
+                </li>
+
+                <li>
+                    <a href="hope.html">Find Hope</a>
+                </li>
+
+                <li>
+                    <a href="help-someone.html">Help Someone</a>
+                </li>
+
+                <li>
+                    <a href="letters.html">Letters of Hope</a>
+                </li>
+
+                <li>
+                    <a href="support.html">Get Support</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ==========================
+        MAIN HERO SECTION
+        ========================= -->
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>
+                    Your story isn't finished.
+                </h1>
+                <p>
+                    Whatever You're going through, you don't have to face it alone.
+                </p>
+                <div class="hero-buttons">
+                    <a href="hope.html" class="button">
+                        Find a Reason to Keep Going
+                    </a>
+                    <a href="support.html" class="button secondary">
+                        I Need support
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- =========================
+                INTRODUCTION
+                ========================= -->
+
+        <section class="introduction">
+
+            <h2>
+                You deserve to be heard.
+            </h2>
+
+            <p>
+                Sometimes life becomes heavier than we know
+                how to explain. You don't have to have all
+                the answers right now.
+            </p>
+
+            <p>
+                This is a place to pause, express what you're
+                feeling, find encouragement, and discover
+                support.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+            THREE MAIN OPTIONS
+            ========================= -->
+
+        <section class="options">
+
+            <h2>
+                What do you need right now?
+            </h2>
+
+
+            <!-- Hope Card -->
+
+            <div class="option-card">
+
+                <h3>
+                    ❤️ I Need Hope
+                </h3>
+
+                <p>
+                    Find encouraging messages, stories,
+                    and reminders that there are still
+                    possibilities ahead.
+                </p>
+
+                <a href="hope.html">
+                    Find Hope
+                </a>
+
+            </div>
+
+
+            <!-- Speak Card -->
+
+            <div class="option-card">
+
+                <h3>
+                    🗣️ I Want to Speak
+                </h3>
+
+                <p>
+                    Take a moment to put your thoughts
+                    and feelings into words.
+                </p>
+
+                <a href="speak.html">
+                    Speak Up
+                </a>
+
+            </div>
+
+
+            <!-- Support Card -->
+
+            <div class="option-card">
+
+                <h3>
+                    🤝 I Need Support
+                </h3>
+
+                <p>
+                    Find people and professional resources
+                    that can help you through difficult moments.
+                </p>
+
+                <a href="support.html">
+                    Get Support
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+            EMERGENCY SUPPORT
+            ========================= -->
+
+        <section class="crisis-section">
+
+            <h2>
+                Need help right now?
+            </h2>
+
+            <p>
+                If you are in immediate danger or thinking
+                about suicide, please contact emergency
+                services or a crisis counselor.
+            </p>
+
+            <a href="https://988lifeline.org/get-help/" target="_blank">
+                Contact 988 Suicide & Crisis Lifeline
+            </a>
+
+        </section>
+    </main>
+
+    <!-- =========================
+        FOOTER
+        ========================= -->
+
+    <footer>
+
+        <p>
+            © 2026 A Little Light
+        </p>
+
+        <p>
+            This website is an educational project and
+            does not replace professional mental-health care.
+        </p>
+
+    </footer>
+
+
+    <!-- A gentle welcome letter: sourced only from public, moderator-approved entries. -->
+    <section class="light-modal" id="welcome-letter-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-letter-heading" hidden>
+      <div class="light-modal-backdrop" data-close-welcome></div>
+      <article class="light-modal-card">
+        <button class="light-modal-close" type="button" aria-label="Close letter" data-close-welcome>×</button>
+        <p class="eyebrow">A little light for your day</p>
+        <h2 id="welcome-letter-heading">A note from someone rooting for you</h2>
+        <p class="welcome-letter-theme" id="welcome-letter-theme"></p>
+        <h3 id="welcome-letter-title"></h3>
+        <p id="welcome-letter-message"></p>
+        <p class="welcome-letter-signature">Shared with care by the A Little Light community</p>
+        <div class="modal-actions"><a class="button" href="letters.html#letter-library">Read more letters</a><button class="button secondary" type="button" data-close-welcome>Maybe later</button></div>
+      </article>
+    </section>
+    <script src="supabase-config.js"></script>
+    <script>
+    (() => {
+      const key = 'alittlelight-welcome-letter-shown';
+      if (sessionStorage.getItem(key)) return;
+      const show = (letter) => {
+        if (!letter || !letter.title || !letter.message) return;
+        document.getElementById('welcome-letter-theme').textContent = letter.theme || 'A little encouragement';
+        document.getElementById('welcome-letter-title').textContent = letter.title;
+        document.getElementById('welcome-letter-message').textContent = letter.message;
+        const modal = document.getElementById('welcome-letter-modal');
+        modal.hidden = false; sessionStorage.setItem(key, '1');
+        modal.querySelector('.light-modal-close').focus();
+      };
+      window.addEventListener('DOMContentLoaded', async () => {
+        try {
+          const url = `${SUPABASE_URL}/rest/v1/hope_letters?select=title,message,theme&status=eq.approved&limit=100`;
+          const response = await fetch(url, {headers: {'apikey': SUPABASE_PUBLISHABLE_KEY, 'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`}});
+          if (!response.ok) return; const letters = await response.json();
+          if (!letters.length) return;
+          setTimeout(() => show(letters[Math.floor(Math.random() * letters.length)]), 2800);
+        } catch (e) { console.info('Welcome letter is unavailable right now.'); }
+      });
+      document.querySelectorAll('[data-close-welcome]').forEach(el => el.addEventListener('click', () => document.getElementById('welcome-letter-modal').hidden = true));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = document.getElementById('welcome-letter-modal'); if (!m.hidden) m.hidden = true; } });
+    })();
+    </script>
+
+</body>
+
+</html>
+
